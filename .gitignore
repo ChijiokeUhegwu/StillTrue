@@ -1,0 +1,13 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules
+.next
+
+# Local agent instructions, PRD, and prompt log (not committed)
+AGENTS.md
+docs/PRD.md
+docs/prompts.md
