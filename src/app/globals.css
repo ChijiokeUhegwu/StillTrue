@@ -1,0 +1,17 @@
+@import "../../main-tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-dm-sans), var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+}

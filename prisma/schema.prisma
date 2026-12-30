@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  MEMBER
+  VIEWER
+  ADMIN
+}
+
+enum CardStatus {
+  APPROVED
+  ON_HOLD
+}
+
+enum AttemptStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum RunStatus {
+  RUNNING
+  SUCCESS
+  FAILED
+}
+
+enum Outcome {
+  ANSWERED
+  NO_ANSWER
+  STALE
+  REJECTED
+  ERROR
+}
+
+model User {
+  id            String             @id @default(cuid())
+  email         String             @unique
+  passwordHash  String
+  role          Role               @default(MEMBER)
+  isDemo        Boolean            @default(false)
+  adultDeclared Boolean
+  createdAt     DateTime           @default(now())
+  sessions      Session[]
+  resets        PasswordReset[]
+  contributions Contribution[]
+  confirmations CardConfirmation[]
+  questions     QuestionLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  user      User      @relation(fields: [userId], references: [id])
+}
+
+model Contribution {
+  id         String                @id @default(cuid())
+  userId     String
+  plan       String
+  amountKobo Int
+  createdAt  DateTime              @default(now())
+  user       User                  @relation(fields: [userId], references: [id])
+  attempts   ContributionAttempt[]
+}
+
+model ContributionAttempt {
+  id             String        @id @default(cuid())
+  contributionId String
+  status         AttemptStatus
+  reference      String        @unique
+  createdAt      DateTime      @default(now())
+  contribution   Contribution  @relation(fields: [contributionId], references: [id])
+}
+
+model Card {
+  id                 String             @id
+  title              String
+  category           String
+  status             CardStatus
+  owner              String
+  source             String
+  content            String
+  sampleQuestions    String[]
+  contentHash        String
+  reviewIntervalDays Int
+  graceDays          Int
+  createdAt          DateTime           @db.Date
+  lastConfirmedAt    DateTime           @db.Date
+  lastIngestedAt     DateTime
+  chunks             Chunk[]
+  notices            ReviewNotice[]
+  confirmations      CardConfirmation[]
+}
+
+model Chunk {
+  id             String                      @id
+  cardId         String
+  position       Int
+  text           String
+  embeddingModel String
+  embedding      Unsupported("vector(768)")
+  card           Card                        @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@unique([cardId, position])
+}
+
+model IngestionRun {
+  id             String    @id @default(cuid())
+  status         RunStatus
+  startedAt      DateTime  @default(now())
+  finishedAt     DateTime?
+  cardsChecked   Int       @default(0)
+  cardsChanged   Int       @default(0)
+  chunksDeleted  Int       @default(0)
+  chunksWritten  Int       @default(0)
+  embeddingCalls Int       @default(0)
+  tokens         Int       @default(0)
+  costUsd        Decimal   @default(0) @db.Decimal(12, 8)
+  error          String?
+}
+
+model ReviewNotice {
+  id       String    @id @default(cuid())
+  cardId   String
+  reviewOn DateTime  @db.Date
+  sentAt   DateTime?
+  card     Card      @relation(fields: [cardId], references: [id])
+
+  @@unique([cardId, reviewOn])
+}
+
+model CardConfirmation {
+  id          String   @id @default(cuid())
+  cardId      String
+  userId      String
+  contentHash String
+  confirmedAt DateTime @default(now())
+  card        Card     @relation(fields: [cardId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model QuestionLog {
+  id        String   @id @default(cuid())
+  userId    String
+  question  String
+  matches   Json
+  outcome   Outcome
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model RateLimit {
+  key         String   @id
+  count       Int
+  windowStart DateTime
+}
+
+model JobLock {
+  name      String   @id
+  holder    String
+  expiresAt DateTime
+}
