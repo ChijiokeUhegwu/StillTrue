@@ -1,0 +1,18 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Deployment
+.vercel
+
+# Local agent instructions, PRD, and prompt log (not committed)
+AGENTS.md
+docs/PRD.md
+docs/prompts.md

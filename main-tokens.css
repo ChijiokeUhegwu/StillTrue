@@ -1,0 +1,392 @@
+/**
+ * StillTrue design tokens (main-tokens.css)
+ * Source colour: #0D41FF. Built with Material Color Utilities (HCT).
+ * Components use semantic --color-* roles only, never palette tones.
+ * The dark theme follows the system setting. Set data-theme="light" or
+ * data-theme="dark" on <html> to override it.
+ *
+ * Tonal palettes (reference only, not CSS variables)
+ * Primary:
+ *   0 #000000, 10 #00105b, 20 #001f90, 30 #002fca, 40 #1042ff, 50 #4b67ff, 60 #7287ff, 70 #96a5ff, 80 #bac3ff, 90 #dee0ff, 95 #f0efff, 99 #fefbff, 100 #ffffff
+ * Secondary:
+ *   0 #000000, 10 #181a2c, 20 #2d2f42, 30 #434659, 40 #5b5d72, 50 #73768b, 60 #8d8fa6, 70 #a8aac1, 80 #c3c5dd, 90 #e0e1f9, 95 #f0efff, 99 #fefbff, 100 #ffffff
+ * Neutral:
+ *   0 #000000, 10 #1b1b1f, 20 #303034, 30 #47464a, 40 #5f5e62, 50 #78767a, 60 #929094, 70 #acaaaf, 80 #c8c5ca, 90 #e4e1e6, 95 #f3f0f4, 99 #fefbff, 100 #ffffff
+ * Neutral variant:
+ *   0 #000000, 10 #1a1b23, 20 #2f3038, 30 #46464f, 40 #5d5e67, 50 #767680, 60 #90909a, 70 #abaab4, 80 #c7c5d0, 90 #e3e1ec, 95 #f1effa, 99 #fefbff, 100 #ffffff
+ */
+
+:root {
+  /* --------------------------------------------------------------------------
+   * 1. SEMANTIC COLOR ROLES - LIGHT THEME (DEFAULT)
+   * [STANDARD PRACTICE] Semantic roles are the ONLY accessible UI color tokens.
+   * -------------------------------------------------------------------------- */
+  --color-primary: #0d41ff;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #dee0ff;
+  --color-on-primary-container: #002fca;
+  --color-secondary: #5b5d72;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e0e1f9;
+  --color-on-secondary-container: #434659;
+  --color-tertiary: #49626f;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #cce6f7;
+  --color-on-tertiary-container: #324a57;
+  --color-error: #c00005;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad5;
+  --color-on-error-container: #930003;
+  --color-warning: #855400;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #ffddb7;
+  --color-on-warning-container: #653e00;
+  --color-surface: #fbf8fd;
+  --color-on-surface: #1b1b1f;
+  --color-surface-variant: #e3e1ec;
+  --color-on-surface-variant: #46464f;
+  --color-surface-container-highest: #e4e1e6;
+  --color-surface-container-high: #eae7ec;
+  --color-surface-container: #f0edf1;
+  --color-surface-container-low: #f6f2f7;
+  --color-surface-container-lowest: #ffffff;
+  --color-inverse-surface: #303034;
+  --color-inverse-on-surface: #f3f0f4;
+  --color-surface-tint: #0d41ff;
+  --color-outline: #767680;
+  --color-outline-variant: #c7c5d0;
+  --color-primary-fixed: #dee0ff;
+  --color-on-primary-fixed: #00105b;
+  --color-primary-fixed-dim: #bac3ff;
+  --color-on-primary-fixed-variant: #002fca;
+  --color-inverse-primary: #bac3ff;
+  --color-secondary-fixed: #e0e1f9;
+  --color-on-secondary-fixed: #181a2c;
+  --color-secondary-fixed-dim: #c3c5dd;
+  --color-on-secondary-fixed-variant: #434659;
+  --color-tertiary-fixed: #cce6f7;
+  --color-on-tertiary-fixed: #031e2a;
+  --color-tertiary-fixed-dim: #b0cada;
+  --color-on-tertiary-fixed-variant: #324a57;
+  --color-background: #fbf8fd;
+  --color-on-background: #1b1b1f;
+  --color-surface-bright: #fbf8fd;
+  --color-surface-dim: #dcd9de;
+  --color-scrim: #000000;
+  --color-shadow: #00105b;
+
+  /* --------------------------------------------------------------------------
+   * 2. ELEVATION / SHADOW TOKENS
+   * Tinted with primary brand color (#0D41FF) for cohesive visual depth.
+   * -------------------------------------------------------------------------- */
+  --shadow-soft: 1.5px 6px 30px 0px rgba(13, 65, 255, 0.12);
+  --shadow-medium: 4px 6px 24px 0px rgba(13, 65, 255, 0.18);
+  --shadow-hard: 6px 10px 20px 0px rgba(13, 65, 255, 0.2);
+
+  /* --------------------------------------------------------------------------
+   * 3. TYPOGRAPHY DESIGN TOKENS (DM SANS)
+   * -------------------------------------------------------------------------- */
+  --font-family-base: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --typography-display-large-font-size: 64px;
+  --typography-display-large-line-height: 96px;
+  --typography-display-large-letter-spacing: -0.035em;
+  --typography-display-large-font-weight: 600;
+  --typography-display-medium-font-size: 48px;
+  --typography-display-medium-line-height: 72px;
+  --typography-display-medium-letter-spacing: -0.03em;
+  --typography-display-medium-font-weight: 600;
+  --typography-display-small-font-size: 40px;
+  --typography-display-small-line-height: 60px;
+  --typography-display-small-letter-spacing: -0.02em;
+  --typography-display-small-font-weight: 600;
+  --typography-headline-large-font-size: 32px;
+  --typography-headline-large-line-height: 48px;
+  --typography-headline-large-letter-spacing: -0.018em;
+  --typography-headline-large-font-weight: 600;
+  --typography-headline-medium-font-size: 28px;
+  --typography-headline-medium-line-height: 42px;
+  --typography-headline-medium-letter-spacing: -0.0175em;
+  --typography-headline-medium-font-weight: 600;
+  --typography-headline-small-font-size: 24px;
+  --typography-headline-small-line-height: 36px;
+  --typography-headline-small-letter-spacing: -0.015em;
+  --typography-headline-small-font-weight: 500;
+  --typography-title-large-font-size: 22px;
+  --typography-title-large-line-height: 33px;
+  --typography-title-large-letter-spacing: -0.01em;
+  --typography-title-large-font-weight: 500;
+  --typography-title-medium-font-size: 16px;
+  --typography-title-medium-line-height: 24px;
+  --typography-title-medium-letter-spacing: -0.01em;
+  --typography-title-medium-font-weight: 500;
+  --typography-title-small-font-size: 14px;
+  --typography-title-small-line-height: 21px;
+  --typography-title-small-letter-spacing: -0.009em;
+  --typography-title-small-font-weight: 500;
+  --typography-body-large-font-size: 16px;
+  --typography-body-large-line-height: 24px;
+  --typography-body-large-letter-spacing: -0.009em;
+  --typography-body-large-font-weight: 500;
+  --typography-body-medium-font-size: 14px;
+  --typography-body-medium-line-height: 21px;
+  --typography-body-medium-letter-spacing: -0.0085em;
+  --typography-body-medium-font-weight: 500;
+  --typography-body-small-font-size: 12px;
+  --typography-body-small-line-height: 18px;
+  --typography-body-small-letter-spacing: -0.004em;
+  --typography-body-small-font-weight: 500;
+  --typography-label-large-font-size: 14px;
+  --typography-label-large-line-height: 21px;
+  --typography-label-large-letter-spacing: -0.0085em;
+  --typography-label-large-font-weight: 500;
+  --typography-label-medium-font-size: 12px;
+  --typography-label-medium-line-height: 18px;
+  --typography-label-medium-letter-spacing: -0.004em;
+  --typography-label-medium-font-weight: 500;
+  --typography-label-small-font-size: 11px;
+  --typography-label-small-line-height: 16.5px;
+  --typography-label-small-letter-spacing: -0.004em;
+  --typography-label-small-font-weight: 500;
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. SEMANTIC COLOR ROLES - DARK THEME
+ * Evaluated using exact same variable names for seamless automated theme switching.
+ * ---------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary: #bac3ff;
+    --color-on-primary: #001f90;
+    --color-primary-container: #002fca;
+    --color-on-primary-container: #dee0ff;
+    --color-secondary: #c3c5dd;
+    --color-on-secondary: #2d2f42;
+    --color-secondary-container: #434659;
+    --color-on-secondary-container: #e0e1f9;
+    --color-tertiary: #b0cada;
+    --color-on-tertiary: #1a3340;
+    --color-tertiary-container: #324a57;
+    --color-on-tertiary-container: #cce6f7;
+    --color-error: #ffb4a9;
+    --color-on-error: #690001;
+    --color-error-container: #930003;
+    --color-on-error-container: #ffdad5;
+    --color-warning: #ffb95c;
+    --color-on-warning: #462a00;
+    --color-warning-container: #653e00;
+    --color-on-warning-container: #ffddb7;
+    --color-surface: #131316;
+    --color-on-surface: #e4e1e6;
+    --color-surface-variant: #46464f;
+    --color-on-surface-variant: #c7c5d0;
+    --color-surface-container-highest: #353438;
+    --color-surface-container-high: #2a2a2d;
+    --color-surface-container: #1f1f23;
+    --color-surface-container-low: #1b1b1f;
+    --color-surface-container-lowest: #0e0e11;
+    --color-inverse-surface: #e4e1e6;
+    --color-inverse-on-surface: #303034;
+    --color-surface-tint: #bac3ff;
+    --color-outline: #90909a;
+    --color-outline-variant: #46464f;
+    --color-primary-fixed: #dee0ff;
+    --color-on-primary-fixed: #00105b;
+    --color-primary-fixed-dim: #bac3ff;
+    --color-on-primary-fixed-variant: #002fca;
+    --color-inverse-primary: #0d41ff;
+    --color-secondary-fixed: #e0e1f9;
+    --color-on-secondary-fixed: #181a2c;
+    --color-secondary-fixed-dim: #c3c5dd;
+    --color-on-secondary-fixed-variant: #434659;
+    --color-tertiary-fixed: #cce6f7;
+      --color-on-tertiary-fixed: #031e2a;
+    --color-tertiary-fixed-dim: #b0cada;
+    --color-on-tertiary-fixed-variant: #324a57;
+    --color-background: #131316;
+    --color-on-background: #e4e1e6;
+    --color-surface-bright: #39393c;
+    --color-surface-dim: #131316;
+    --color-scrim: #000000;
+    --color-shadow: #00105b;
+  }
+}
+
+[data-theme="dark"] {
+  --color-primary: #bac3ff;
+  --color-on-primary: #001f90;
+  --color-primary-container: #002fca;
+  --color-on-primary-container: #dee0ff;
+  --color-secondary: #c3c5dd;
+  --color-on-secondary: #2d2f42;
+  --color-secondary-container: #434659;
+  --color-on-secondary-container: #e0e1f9;
+  --color-tertiary: #b0cada;
+  --color-on-tertiary: #1a3340;
+  --color-tertiary-container: #324a57;
+  --color-on-tertiary-container: #cce6f7;
+  --color-error: #ffb4a9;
+  --color-on-error: #690001;
+  --color-error-container: #930003;
+  --color-on-error-container: #ffdad5;
+  --color-warning: #ffb95c;
+  --color-on-warning: #462a00;
+  --color-warning-container: #653e00;
+  --color-on-warning-container: #ffddb7;
+  --color-surface: #131316;
+  --color-on-surface: #e4e1e6;
+  --color-surface-variant: #46464f;
+  --color-on-surface-variant: #c7c5d0;
+  --color-surface-container-highest: #353438;
+  --color-surface-container-high: #2a2a2d;
+  --color-surface-container: #1f1f23;
+  --color-surface-container-low: #1b1b1f;
+  --color-surface-container-lowest: #0e0e11;
+  --color-inverse-surface: #e4e1e6;
+  --color-inverse-on-surface: #303034;
+  --color-surface-tint: #bac3ff;
+  --color-outline: #90909a;
+  --color-outline-variant: #46464f;
+  --color-primary-fixed: #dee0ff;
+  --color-on-primary-fixed: #00105b;
+  --color-primary-fixed-dim: #bac3ff;
+  --color-on-primary-fixed-variant: #002fca;
+  --color-inverse-primary: #0d41ff;
+  --color-secondary-fixed: #e0e1f9;
+  --color-on-secondary-fixed: #181a2c;
+  --color-secondary-fixed-dim: #c3c5dd;
+  --color-on-secondary-fixed-variant: #434659;
+  --color-tertiary-fixed: #cce6f7;
+  --color-on-tertiary-fixed: #031e2a;
+  --color-tertiary-fixed-dim: #b0cada;
+  --color-on-tertiary-fixed-variant: #324a57;
+  --color-background: #131316;
+  --color-on-background: #e4e1e6;
+  --color-surface-bright: #39393c;
+  --color-surface-dim: #131316;
+  --color-scrim: #000000;
+  --color-shadow: #00105b;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. TYPOGRAPHY UTILITY CLASSES
+ * Standard semantic utility classes for interface elements.
+ * ---------------------------------------------------------------------------- */
+.text-display-large {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-display-large-font-size);
+  line-height: var(--typography-display-large-line-height);
+  letter-spacing: var(--typography-display-large-letter-spacing);
+  font-weight: var(--typography-display-large-font-weight);
+}
+
+.text-display-medium {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-display-medium-font-size);
+  line-height: var(--typography-display-medium-line-height);
+  letter-spacing: var(--typography-display-medium-letter-spacing);
+  font-weight: var(--typography-display-medium-font-weight);
+}
+
+.text-display-small {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-display-small-font-size);
+  line-height: var(--typography-display-small-line-height);
+  letter-spacing: var(--typography-display-small-letter-spacing);
+  font-weight: var(--typography-display-small-font-weight);
+}
+
+.text-headline-large {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-headline-large-font-size);
+  line-height: var(--typography-headline-large-line-height);
+  letter-spacing: var(--typography-headline-large-letter-spacing);
+  font-weight: var(--typography-headline-large-font-weight);
+}
+
+.text-headline-medium {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-headline-medium-font-size);
+  line-height: var(--typography-headline-medium-line-height);
+  letter-spacing: var(--typography-headline-medium-letter-spacing);
+  font-weight: var(--typography-headline-medium-font-weight);
+}
+
+.text-headline-small {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-headline-small-font-size);
+  line-height: var(--typography-headline-small-line-height);
+  letter-spacing: var(--typography-headline-small-letter-spacing);
+  font-weight: var(--typography-headline-small-font-weight);
+}
+
+.text-title-large {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-title-large-font-size);
+  line-height: var(--typography-title-large-line-height);
+  letter-spacing: var(--typography-title-large-letter-spacing);
+  font-weight: var(--typography-title-large-font-weight);
+}
+
+.text-title-medium {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-title-medium-font-size);
+  line-height: var(--typography-title-medium-line-height);
+  letter-spacing: var(--typography-title-medium-letter-spacing);
+  font-weight: var(--typography-title-medium-font-weight);
+}
+
+.text-title-small {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-title-small-font-size);
+  line-height: var(--typography-title-small-line-height);
+  letter-spacing: var(--typography-title-small-letter-spacing);
+  font-weight: var(--typography-title-small-font-weight);
+}
+
+.text-body-large {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-body-large-font-size);
+  line-height: var(--typography-body-large-line-height);
+  letter-spacing: var(--typography-body-large-letter-spacing);
+  font-weight: var(--typography-body-large-font-weight);
+}
+
+.text-body-medium {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-body-medium-font-size);
+  line-height: var(--typography-body-medium-line-height);
+  letter-spacing: var(--typography-body-medium-letter-spacing);
+  font-weight: var(--typography-body-medium-font-weight);
+}
+
+.text-body-small {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+  letter-spacing: var(--typography-body-small-letter-spacing);
+  font-weight: var(--typography-body-small-font-weight);
+}
+
+.text-label-large {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-label-large-font-size);
+  line-height: var(--typography-label-large-line-height);
+  letter-spacing: var(--typography-label-large-letter-spacing);
+  font-weight: var(--typography-label-large-font-weight);
+}
+
+.text-label-medium {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-label-medium-font-size);
+  line-height: var(--typography-label-medium-line-height);
+  letter-spacing: var(--typography-label-medium-letter-spacing);
+  font-weight: var(--typography-label-medium-font-weight);
+}
+
+.text-label-small {
+  font-family: var(--font-family-base);
+  font-size: var(--typography-label-small-font-size);
+  line-height: var(--typography-label-small-line-height);
+  letter-spacing: var(--typography-label-small-letter-spacing);
+  font-weight: var(--typography-label-small-font-weight);
+}
