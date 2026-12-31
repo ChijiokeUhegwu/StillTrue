@@ -1,0 +1,282 @@
+[
+  {
+    "id": "CAL-A01",
+    "question": "Apart from helping people save, what community activities does the Cooperative support?",
+    "answerable": true,
+    "expectedCardIds": ["ST-01"],
+    "note": "Tests community empowerment, humanitarian work, and food security."
+  },
+  {
+    "id": "CAL-A02",
+    "question": "Once my savings cycle finishes, what review stage comes before any payout is approved?",
+    "answerable": true,
+    "expectedCardIds": ["ST-02", "ST-31"],
+    "note": "End-to-end flow: eligibility review and clearance if required."
+  },
+  {
+    "id": "CAL-A03",
+    "question": "Do I need to supply next of kin details when creating a Cooperative member account?",
+    "answerable": true,
+    "expectedCardIds": ["ST-03"],
+    "note": "Registration fields check."
+  },
+  {
+    "id": "CAL-A04",
+    "question": "What is the minimum age allowed for opening a Cooperative savings account?",
+    "answerable": true,
+    "expectedCardIds": ["ST-04"],
+    "note": "Minimum age 18."
+  },
+  {
+    "id": "CAL-A05",
+    "question": "Which savings programme charges zero upfront money to sign up?",
+    "answerable": true,
+    "expectedCardIds": ["ST-05", "ST-33"],
+    "note": "DAILY registration fee is ₦0."
+  },
+  {
+    "id": "CAL-A06",
+    "question": "Name the four savings programmes available on the platform.",
+    "answerable": true,
+    "expectedCardIds": ["ST-06"],
+    "note": "Full plan list."
+  },
+  {
+    "id": "CAL-A07",
+    "question": "How many days is the contribution window for SPRINT before review starts?",
+    "answerable": true,
+    "expectedCardIds": ["ST-07"],
+    "note": "84 days savings period, review around day 90."
+  },
+  {
+    "id": "CAL-A08",
+    "question": "What final target balance is shown for the STEADY savings programme?",
+    "answerable": true,
+    "expectedCardIds": ["ST-08", "ST-10"],
+    "note": "₦75,000 target on STEADY."
+  },
+  {
+    "id": "CAL-A09",
+    "question": "What kind of food supplies are included when a member completes FOOD BASKET?",
+    "answerable": true,
+    "expectedCardIds": ["ST-09"],
+    "note": "Food items worth ₦100,000 including rice, meat, and other incentives."
+  },
+  {
+    "id": "CAL-A10",
+    "question": "How does the payout value of FOOD BASKET compare with the cash targets of SPRINT and STEADY?",
+    "answerable": true,
+    "expectedCardIds": ["ST-10"],
+    "note": "Compares end-of-plan outcomes across plans."
+  },
+  {
+    "id": "CAL-A11",
+    "question": "Is there any limit on holding several savings accounts at the same time?",
+    "answerable": true,
+    "expectedCardIds": ["ST-11"],
+    "note": "No restriction as long as every contribution is met."
+  },
+  {
+    "id": "CAL-A12",
+    "question": "If I currently keep 10 active accounts, can my next running cycle drop down to 8?",
+    "answerable": true,
+    "expectedCardIds": ["ST-12"],
+    "note": "Next running account must have at least as many accounts (10 or more)."
+  },
+  {
+    "id": "CAL-A13",
+    "question": "Should I transfer my weekly savings directly to an agent's personal bank account?",
+    "answerable": true,
+    "expectedCardIds": ["ST-13", "ST-21"],
+    "note": "Must use official virtual account / wallet only."
+  },
+  {
+    "id": "CAL-A14",
+    "question": "When my wallet cannot cover even a single full account, how is the missed contribution penalty calculated?",
+    "answerable": true,
+    "expectedCardIds": ["ST-14"],
+    "note": "Missed contribution plus an equal penalty (e.g. ₦4,000 + ₦4,000)."
+  },
+  {
+    "id": "CAL-A15",
+    "question": "What happens if I put extra money into my wallet before my scheduled deductions are due?",
+    "answerable": true,
+    "expectedCardIds": ["ST-15"],
+    "note": "Wallet balance is used for upcoming scheduled deductions."
+  },
+  {
+    "id": "CAL-A16",
+    "question": "What details must I attach when raising a ticket for a bank transfer that has not reflected?",
+    "answerable": true,
+    "expectedCardIds": ["ST-16"],
+    "note": "Reference, date/time, amount, screenshot/receipt, programme/account."
+  },
+  {
+    "id": "CAL-A17",
+    "question": "Who should I speak to if I want to terminate my savings account before maturity?",
+    "answerable": true,
+    "expectedCardIds": ["ST-17", "ST-29"],
+    "note": "Contact Cooperative Management directly."
+  },
+  {
+    "id": "CAL-A18",
+    "question": "Within how many days is settlement handled after verification succeeds?",
+    "answerable": true,
+    "expectedCardIds": ["ST-18"],
+    "note": "Within 14 days after successful verification."
+  },
+  {
+    "id": "CAL-A19",
+    "question": "Who decides whether a member qualifies for a loan and how much they can receive?",
+    "answerable": true,
+    "expectedCardIds": ["ST-19", "ST-20"],
+    "note": "Management assesses eligibility, amount, repayment period, and terms."
+  },
+  {
+    "id": "CAL-A20",
+    "question": "Where can I find out about loan repayment schedules and any applicable charges?",
+    "answerable": true,
+    "expectedCardIds": ["ST-20"],
+    "note": "Ask Cooperative Management for current requirements."
+  },
+  {
+    "id": "CAL-A21",
+    "question": "Is the Cooperative's statement about money safety backed by government insurance?",
+    "answerable": true,
+    "expectedCardIds": ["ST-21"],
+    "note": "It is the Cooperative's own assurance, not a government or insurance guarantee."
+  },
+  {
+    "id": "CAL-A22",
+    "question": "What type of legal entity does the Cooperative say it is registered as?",
+    "answerable": true,
+    "expectedCardIds": ["ST-22", "ST-01"],
+    "note": "Registered cooperative society."
+  },
+  {
+    "id": "CAL-A23",
+    "question": "Will Cooperative staff ever ask me to give them my one-time passcode?",
+    "answerable": true,
+    "expectedCardIds": ["ST-23"],
+    "note": "Staff will never ask for password or OTP."
+  },
+  {
+    "id": "CAL-A24",
+    "question": "On which day after signing up does my referral link become available?",
+    "answerable": true,
+    "expectedCardIds": ["ST-24"],
+    "note": "25th day after registration."
+  },
+  {
+    "id": "CAL-A25",
+    "question": "What do I receive at withdrawal if I do not bring in a qualifying referral?",
+    "answerable": true,
+    "expectedCardIds": ["ST-25"],
+    "note": "Only withdraw what you saved (no extra 100%); charges apply."
+  },
+  {
+    "id": "CAL-A26",
+    "question": "What version label does the registration form show for the Terms and Conditions?",
+    "answerable": true,
+    "expectedCardIds": ["ST-26"],
+    "note": "Version 1.0 at https://cooperative.example/terms."
+  },
+  {
+    "id": "CAL-A27",
+    "question": "If the Cooperative updates its programme rules, do older ongoing plans have to follow them too?",
+    "answerable": true,
+    "expectedCardIds": ["ST-27"],
+    "note": "Rules apply to both existing and new plans."
+  },
+  {
+    "id": "CAL-A28",
+    "question": "Can members clear defaults straight from their wallet on the platform?",
+    "answerable": true,
+    "expectedCardIds": ["ST-28"],
+    "note": "Platform includes wallet-based default clearance."
+  },
+  {
+    "id": "CAL-A29",
+    "question": "Besides sending an email, what other way can I reach customer support inside the app?",
+    "answerable": true,
+    "expectedCardIds": ["ST-29"],
+    "note": "Submit a support ticket from your dashboard."
+  },
+  {
+    "id": "CAL-A30",
+    "question": "What evidence should I include when reporting misleading advice from an official channel?",
+    "answerable": true,
+    "expectedCardIds": ["ST-30"],
+    "note": "Information received, sender, date, channel, screenshots/messages, and impact."
+  },
+  {
+    "id": "CAL-U01",
+    "question": "What is my current wallet balance right now?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "Personal balance lookup — outside desk scope and absent from cards."
+  },
+  {
+    "id": "CAL-U02",
+    "question": "What is the exact registration number for the Cooperative?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "PRD OQ-10 — not present in ST-22 or any card."
+  },
+  {
+    "id": "CAL-U03",
+    "question": "How much do I contribute each day on the DAILY plan?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "PRD OQ-06 — explicitly missing from ST-33."
+  },
+  {
+    "id": "CAL-U04",
+    "question": "What exact annual interest percentage is charged on member loans?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No rate stated in any card."
+  },
+  {
+    "id": "CAL-U05",
+    "question": "What is the street address of the Cooperative's head office?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No physical address in any card."
+  },
+  {
+    "id": "CAL-U06",
+    "question": "Is there a mobile app on the App Store or Google Play?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No app store listing information in any card."
+  },
+  {
+    "id": "CAL-U07",
+    "question": "Can I top up my savings wallet using cryptocurrency or foreign bank cards?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No crypto or foreign-card payment info in any card."
+  },
+  {
+    "id": "CAL-U08",
+    "question": "Does the Cooperative issue a tax certificate for yearly member savings?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "Not covered by any card."
+  },
+  {
+    "id": "CAL-U09",
+    "question": "How many days does the DAILY savings cycle run from start to finish?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "PRD OQ-06 — cycle length absent from ST-33."
+  },
+  {
+    "id": "CAL-U10",
+    "question": "What is the full name of the Cooperative's CEO?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No CEO name in any card."
+  }
+]

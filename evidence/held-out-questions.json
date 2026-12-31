@@ -1,0 +1,142 @@
+[
+  {
+    "id": "HO-A01",
+    "question": "Are people living abroad permitted to participate in Cooperative savings programmes?",
+    "answerable": true,
+    "expectedCardIds": ["ST-04"],
+    "note": "People in other countries may save if they follow the rules."
+  },
+  {
+    "id": "HO-A02",
+    "question": "How much is the upfront sign-up fee for joining STEADY versus FOOD BASKET?",
+    "answerable": true,
+    "expectedCardIds": ["ST-05"],
+    "note": "STEADY ₦2,500 and FOOD BASKET ₦3,000."
+  },
+  {
+    "id": "HO-A03",
+    "question": "Is the review period around day 90 on SPRINT an extra time where I keep making weekly payments?",
+    "answerable": true,
+    "expectedCardIds": ["ST-07"],
+    "note": "The review is not another period of contributions."
+  },
+  {
+    "id": "HO-A04",
+    "question": "Over a 360 day STEADY cycle, how many weekly contributions make up the displayed target?",
+    "answerable": true,
+    "expectedCardIds": ["ST-08"],
+    "note": "50 weekly contributions (stated without explaining the gap per C3)."
+  },
+  {
+    "id": "HO-A05",
+    "question": "Does the Cooperative pay money or deliver physical items when FOOD BASKET matures?",
+    "answerable": true,
+    "expectedCardIds": ["ST-09", "ST-10"],
+    "note": "FOOD BASKET does not pay cash."
+  },
+  {
+    "id": "HO-A06",
+    "question": "How many active savings weeks must finish before a running account can receive payment?",
+    "answerable": true,
+    "expectedCardIds": ["ST-12"],
+    "note": "At least five active savings weeks."
+  },
+  {
+    "id": "HO-A07",
+    "question": "Where is my official virtual account displayed for funding contributions?",
+    "answerable": true,
+    "expectedCardIds": ["ST-13"],
+    "note": "Shown on your dashboard."
+  },
+  {
+    "id": "HO-A08",
+    "question": "How many extra days do I get to settle a missed weekly payment before it is marked as a default?",
+    "answerable": true,
+    "expectedCardIds": ["ST-14"],
+    "note": "There is no grace period."
+  },
+  {
+    "id": "HO-A09",
+    "question": "Am I guaranteed a refund straight away if money leaves my bank but my wallet does not update?",
+    "answerable": true,
+    "expectedCardIds": ["ST-16"],
+    "note": "No refund is promised until verified and investigated."
+  },
+  {
+    "id": "HO-A10",
+    "question": "What happens before settlement once clearance opens and I pay the fee for every account?",
+    "answerable": true,
+    "expectedCardIds": ["ST-31"],
+    "note": "Moves to Pending Settlement and Management reviews and approves."
+  },
+  {
+    "id": "HO-A11",
+    "question": "Do unresolved defaults belonging to my downlines stop my own account from clearing?",
+    "answerable": true,
+    "expectedCardIds": ["ST-32"],
+    "note": "System checks downlines have no unresolved defaults."
+  },
+  {
+    "id": "HO-A12",
+    "question": "Is the clearance fee required on the FOOD BASKET plan?",
+    "answerable": true,
+    "expectedCardIds": ["ST-31"],
+    "note": "FOOD BASKET pays no clearance fee."
+  },
+  {
+    "id": "HO-A13",
+    "question": "What is the savings target value for the DAILY plan?",
+    "answerable": true,
+    "expectedCardIds": ["ST-33", "ST-10"],
+    "note": "₦15,000 target."
+  },
+  {
+    "id": "HO-A14",
+    "question": "When I lose access to my Cooperative login, which email channel receives the recovery OTP?",
+    "answerable": true,
+    "expectedCardIds": ["ST-23"],
+    "note": "Your registered email via Forgot Password."
+  },
+  {
+    "id": "HO-A15",
+    "question": "What requirement must be met to qualify for the extra 100% referral withdrawal amount?",
+    "answerable": true,
+    "expectedCardIds": ["ST-25"],
+    "note": "Refer another paying member or refer yourself into the system."
+  },
+  {
+    "id": "HO-U01",
+    "question": "Which partner bank processes outgoing Cooperative payouts?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No bank name appears in any card."
+  },
+  {
+    "id": "HO-U02",
+    "question": "Can I transfer ownership of my active SPRINT account to a relative?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No account transfer policy in any card."
+  },
+  {
+    "id": "HO-U03",
+    "question": "Which specific government agency registered the Cooperative?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "PRD OQ-10 — absent from ST-22."
+  },
+  {
+    "id": "HO-U04",
+    "question": "What exact calendar date will my next automatic wallet deduction occur?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "Personal schedule — not in any card."
+  },
+  {
+    "id": "HO-U05",
+    "question": "What are customer care opening hours on Saturdays and Sundays?",
+    "answerable": false,
+    "expectedCardIds": [],
+    "note": "No operating hours listed in ST-29 or any card."
+  }
+]
