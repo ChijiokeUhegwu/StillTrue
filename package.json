@@ -9,7 +9,11 @@
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",
-    "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts"
+    "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
+    "chunk": "tsx scripts/chunk.ts",
+    "verify:embedding": "tsx --env-file-if-exists=.env scripts/verify-embedding.ts",
+    "ingest": "tsx --env-file-if-exists=.env scripts/ingest.ts",
+    "test:ingest": "tsx --env-file-if-exists=.env scripts/test-ingest-guards.ts"
   },
   "prisma": {
     "seed": "tsx --env-file-if-exists=.env prisma/seed.ts"
