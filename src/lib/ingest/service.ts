@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
 import { CardStatus, Prisma, type PrismaClient, RunStatus } from "@prisma/client";
+import { pruneOldQuestionLogs } from "../ask/service";
 import {
   CHUNK_MAX_CHARS,
   CHUNKER_VERSION,
@@ -21,6 +22,12 @@ import {
   getEmbeddingConfig,
   toPgVectorLiteral,
 } from "../embeddings/gemini";
+import {
+  INGEST_LOCK_NAME,
+  INGEST_LOCK_TTL_MS,
+  acquireJobLock,
+  releaseJobLock,
+} from "./lock";
 
 export const EXPECTED_APPROVED_CARDS = 33;
 export const MAX_AUTO_REMOVALS = 3;
@@ -41,6 +48,7 @@ export interface RunIngestionOptions {
 
 export interface IngestSummary {
   runId: string | null;
+  locked: boolean;
   status: RunStatus;
   model: string;
   dimensions: number;
@@ -58,6 +66,7 @@ export interface IngestSummary {
   tokens: number;
   tokensEstimated: boolean;
   estimatedCostUsd: string;
+  logsDeleted: number;
   durationMs: number;
   error: string | null;
 }
@@ -178,32 +187,22 @@ export async function runIngestion(
       }
     : getEmbeddingConfig();
 
-  const run = await client.ingestionRun.create({
-    data: { status: RunStatus.RUNNING },
-    select: { id: true },
-  });
-
-  const validation = await loadAndValidateCards(cardsDir, todayIso);
-
-  // FR-08: zero readable cards aborts the run without modifying any card or chunk.
-  if (validation.cardsChecked === 0) {
-    const errorText =
-      validation.errors.map((e) => e.message).join("; ") ||
-      "Zero readable card files found (aborting per FR-08).";
-    const estimatedCostUsd = computeEstimatedCostUsd(0);
-    await finishRun(client, run.id, {
-      status: RunStatus.FAILED,
-      cardsChecked: 0,
-      cardsChanged: 0,
-      chunksDeleted: 0,
-      chunksWritten: 0,
-      embeddingCalls: 0,
-      tokens: 0,
-      estimatedCostUsd,
-      error: errorText,
-    });
+  const holder = randomUUID();
+  const acquired = await acquireJobLock(
+    INGEST_LOCK_NAME,
+    holder,
+    INGEST_LOCK_TTL_MS,
+    client,
+  );
+  if (!acquired) {
+    const durationMs = Date.now() - startedAt;
+    const msg = "Ingestion lock is already held by another active run.";
+    console.log(
+      `[INGEST FINISH] status=LOCKED durationMs=${durationMs} error="${msg}"`,
+    );
     return {
-      runId: run.id,
+      runId: null,
+      locked: true,
       status: RunStatus.FAILED,
       model: config.model,
       dimensions: config.dimensions,
@@ -220,11 +219,71 @@ export async function runIngestion(
       embeddingCalls: 0,
       tokens: 0,
       tokensEstimated: false,
-      estimatedCostUsd,
-      durationMs: Date.now() - startedAt,
-      error: errorText,
+      estimatedCostUsd: computeEstimatedCostUsd(0),
+      logsDeleted: 0,
+      durationMs,
+      error: msg,
     };
   }
+
+  try {
+    const run = await client.ingestionRun.create({
+      data: { status: RunStatus.RUNNING },
+      select: { id: true },
+    });
+
+    console.log(
+      `[INGEST START] runId=${run.id} startedAt=${new Date(startedAt).toISOString()} model=${config.model} dims=${config.dimensions} allowRemoval=${allowRemoval}`,
+    );
+
+    const validation = await loadAndValidateCards(cardsDir, todayIso);
+
+    // FR-08: zero readable cards aborts the run without modifying any card or chunk.
+    if (validation.cardsChecked === 0) {
+      const errorText =
+        validation.errors.map((e) => e.message).join("; ") ||
+        "Zero readable card files found (aborting per FR-08).";
+      const estimatedCostUsd = computeEstimatedCostUsd(0);
+      const durationMs = Date.now() - startedAt;
+      await finishRun(client, run.id, {
+        status: RunStatus.FAILED,
+        cardsChecked: 0,
+        cardsChanged: 0,
+        chunksDeleted: 0,
+        chunksWritten: 0,
+        embeddingCalls: 0,
+        tokens: 0,
+        estimatedCostUsd,
+        error: errorText,
+      });
+      console.log(
+        `[INGEST FINISH] runId=${run.id} status=FAILED cardsChecked=0 cardsChanged=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$${estimatedCostUsd} logsDeleted=0 durationMs=${durationMs} error="${errorText}"`,
+      );
+      return {
+        runId: run.id,
+        locked: false,
+        status: RunStatus.FAILED,
+        model: config.model,
+        dimensions: config.dimensions,
+        cardsChecked: 0,
+        approvedCards: 0,
+        expectedApprovedCards: EXPECTED_APPROVED_CARDS,
+        cardsSkippedUnapproved: 0,
+        cardsChanged: 0,
+        cardsUnchanged: 0,
+        cardsMetadataSynced: 0,
+        cardsRemoved: 0,
+        chunksDeleted: 0,
+        chunksWritten: 0,
+        embeddingCalls: 0,
+        tokens: 0,
+        tokensEstimated: false,
+        estimatedCostUsd,
+        logsDeleted: 0,
+        durationMs,
+        error: errorText,
+      };
+    }
 
   const cardErrors: string[] = validation.errors.map(
     (e) => `${e.fileName}${e.cardId ? ` (${e.cardId})` : ""}: ${e.message}`,
@@ -266,6 +325,7 @@ export async function runIngestion(
   if (cardsToRemove.length > MAX_AUTO_REMOVALS && !allowRemoval) {
     const errorText = `Aborting removal guard (FR-08): ${cardsToRemove.length} cards would be removed (limit is ${MAX_AUTO_REMOVALS}). Re-run with --allow-removal to proceed.`;
     const estimatedCostUsd = computeEstimatedCostUsd(0);
+    const durationMs = Date.now() - startedAt;
     await finishRun(client, run.id, {
       status: RunStatus.FAILED,
       cardsChecked: validation.cardsChecked,
@@ -277,8 +337,12 @@ export async function runIngestion(
       estimatedCostUsd,
       error: errorText,
     });
+    console.log(
+      `[INGEST FINISH] runId=${run.id} status=FAILED cardsChecked=${validation.cardsChecked} cardsChanged=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$${estimatedCostUsd} logsDeleted=0 durationMs=${durationMs} error="${errorText}"`,
+    );
     return {
       runId: run.id,
+      locked: false,
       status: RunStatus.FAILED,
       model: config.model,
       dimensions: config.dimensions,
@@ -296,7 +360,8 @@ export async function runIngestion(
       tokens: 0,
       tokensEstimated: false,
       estimatedCostUsd,
-      durationMs: Date.now() - startedAt,
+      logsDeleted: 0,
+      durationMs,
       error: errorText,
     };
   }
@@ -501,6 +566,15 @@ export async function runIngestion(
     }
   }
 
+  // FR-18: daily job deletes QuestionLog rows older than 30 days.
+  let logsDeleted = 0;
+  try {
+    logsDeleted = await pruneOldQuestionLogs(client);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    cardErrors.push(`questionLog prune: ${message}`);
+  }
+
   const durationMs = Date.now() - startedAt;
   const status = cardErrors.length > 0 ? RunStatus.FAILED : RunStatus.SUCCESS;
   const errorText = cardErrors.length > 0 ? cardErrors.join(" | ") : null;
@@ -518,8 +592,13 @@ export async function runIngestion(
     error: errorText,
   });
 
+  console.log(
+    `[INGEST FINISH] runId=${run.id} status=${status} cardsChecked=${validation.cardsChecked} cardsChanged=${cardsChanged} cardsUnchanged=${cardsUnchanged} cardsRemoved=${cardsRemoved} chunksDeleted=${chunksDeleted} chunksWritten=${chunksWritten} calls=${embeddingCalls} tokens=${tokens}${tokensEstimated ? "(estimated)" : ""} costUsd=$${estimatedCostUsd} logsDeleted=${logsDeleted} durationMs=${durationMs}${errorText ? ` error="${errorText}"` : ""}`,
+  );
+
   return {
     runId: run.id,
+    locked: false,
     status,
     model: config.model,
     dimensions: config.dimensions,
@@ -537,7 +616,11 @@ export async function runIngestion(
     tokens,
     tokensEstimated,
     estimatedCostUsd,
+    logsDeleted,
     durationMs,
     error: errorText,
   };
+  } finally {
+    await releaseJobLock(INGEST_LOCK_NAME, holder, client);
+  }
 }

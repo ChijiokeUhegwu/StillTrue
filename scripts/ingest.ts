@@ -7,6 +7,12 @@ async function main() {
 
   const summary = await runIngestion({ allowRemoval });
 
+  if (summary.locked) {
+    console.error("Ingestion skipped: lock is currently held by another run.");
+    process.exitCode = 1;
+    return;
+  }
+
   console.log(`Run ID: ${summary.runId}`);
   console.log(`Status: ${summary.status}`);
   console.log(`Model: ${summary.model} (${summary.dimensions} dims)`);
@@ -32,6 +38,7 @@ async function main() {
     `Tokens: ${summary.tokens}${summary.tokensEstimated ? " (estimated: chars/4 per PRD A6)" : ""}`,
   );
   console.log(`Estimated list price cost (USD): $${summary.estimatedCostUsd}`);
+  console.log(`Question logs deleted (>30d): ${summary.logsDeleted}`);
   console.log(`Duration: ${summary.durationMs}ms`);
 
   if (summary.error) {

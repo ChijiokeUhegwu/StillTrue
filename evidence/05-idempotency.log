@@ -1,0 +1,54 @@
+StillTrue FR-11 Idempotency Evidence (Two Consecutive Runs)
+Date: 2027-01-01
+
+=== RUN 1 ===
+
+> stilltrue@0.1.0 ingest
+> tsx --env-file-if-exists=.env scripts/ingest.ts
+
+[INGEST START] runId=cmydbjcuw0000hnok42z02uh2 startedAt=2027-01-01T18:20:48.412Z model=gemini-embedding-001 dims=768 allowRemoval=false
+[INGEST FINISH] runId=cmydbjcuw0000hnok42z02uh2 status=SUCCESS cardsChecked=33 cardsChanged=0 cardsUnchanged=33 cardsRemoved=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$0.00000000 logsDeleted=0 durationMs=444
+Run ID: cmydbjcuw0000hnok42z02uh2
+Status: SUCCESS
+Model: gemini-embedding-001 (768 dims)
+Allow removal flag: false
+Cards checked: 33
+Approved cards: 33 (expected: 33)
+Non-approved cards skipped: 0
+Cards changed: 0
+Cards unchanged: 33
+Cards metadata synced: 0
+Cards removed (set ON_HOLD): 0
+Chunks deleted: 0
+Chunks written: 0
+Embedding calls: 0
+Tokens: 0
+Estimated list price cost (USD): $0.00000000
+Question logs deleted (>30d): 0
+Duration: 444ms
+
+=== RUN 2 ===
+
+> stilltrue@0.1.0 ingest
+> tsx --env-file-if-exists=.env scripts/ingest.ts
+
+[INGEST START] runId=cmydbje640000hnzommjenpk3 startedAt=2027-01-01T18:20:50.271Z model=gemini-embedding-001 dims=768 allowRemoval=false
+[INGEST FINISH] runId=cmydbje640000hnzommjenpk3 status=SUCCESS cardsChecked=33 cardsChanged=0 cardsUnchanged=33 cardsRemoved=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$0.00000000 logsDeleted=0 durationMs=222
+Run ID: cmydbje640000hnzommjenpk3
+Status: SUCCESS
+Model: gemini-embedding-001 (768 dims)
+Allow removal flag: false
+Cards checked: 33
+Approved cards: 33 (expected: 33)
+Non-approved cards skipped: 0
+Cards changed: 0
+Cards unchanged: 33
+Cards metadata synced: 0
+Cards removed (set ON_HOLD): 0
+Chunks deleted: 0
+Chunks written: 0
+Embedding calls: 0
+Tokens: 0
+Estimated list price cost (USD): $0.00000000
+Question logs deleted (>30d): 0
+Duration: 222ms

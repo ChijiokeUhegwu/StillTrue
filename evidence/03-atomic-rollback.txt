@@ -3,12 +3,12 @@ Date: 2026-12-31 | Test database: stilltrue_test
 Embedding mode: deterministic 768-dim fake embedder (0 Gemini calls)
 
 [BEFORE FORCED FAILURE]
-  Run ID: cmybr8hky0000hn4gp28gllcb (status=SUCCESS)
+  Run ID: cmydbj4ca0000hnhk9wxrw88j (status=SUCCESS)
   Card ID: ST-T1
   Card contentHash: 45266e65e8ca5b37ba33fbf97942aab101d75a223b9bc4f6219fde96480e05c2
   Card body: Original version body for rollback test.
   Card lastConfirmedAt: 2026-12-25
-  Chunk ID: 9c791a52-6a86-4c7a-9777-4ee2305e6d0e
+  Chunk ID: afa814a3-dc94-41ad-8beb-70ab5274b56b
   Chunk count: 1
 
 [MID-TRANSACTION BEFORE THROW]
@@ -16,11 +16,11 @@ Embedding mode: deterministic 768-dim fake embedder (0 Gemini calls)
   Inside tx chunk count: 1
 
 [AFTER ROLLBACK]
-  Failed Run ID: cmybr8hqo0001hn4g4cfby3qy (status=FAILED)
+  Failed Run ID: cmydbj4fk0001hnhkguc84hge (status=FAILED)
   Error: ST-T1: FORCED_MID_TRANSACTION_FAILURE
   Card contentHash unchanged: true
   Card body preserved: Original version body for rollback test.
   Card lastConfirmedAt preserved: 2026-12-25
-  Chunk ID preserved: true (9c791a52-6a86-4c7a-9777-4ee2305e6d0e)
+  Chunk ID preserved: true (afa814a3-dc94-41ad-8beb-70ab5274b56b)
   Chunk count: 1
   RESULT: PASS
