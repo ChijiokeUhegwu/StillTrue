@@ -1,0 +1,1676 @@
+{
+  "date": "2027-01-01",
+  "model": "gemini-embedding-001",
+  "dimensions": 768,
+  "chunksQueried": 33,
+  "questionCount": 40,
+  "results": [
+    {
+      "id": "CAL-A01",
+      "question": "Apart from helping people save, what community activities does the Cooperative support?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-01"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-01",
+          "title": "What the cooperative is",
+          "distance": 0.28146175388877814
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.32382736575088966
+        },
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.3413085544889304
+        },
+        {
+          "cardId": "ST-02",
+          "title": "How the cooperative works",
+          "distance": 0.3533406064909874
+        },
+        {
+          "cardId": "ST-19",
+          "title": "Loans for members",
+          "distance": 0.35357652168203924
+        }
+      ],
+      "bestMatchDistance": 0.28146175388877814,
+      "bestMatchCardId": "ST-01",
+      "bestCorrectDistance": 0.28146175388877814,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-01",
+      "bestWrongDistance": 0.32382736575088966,
+      "bestWrongCardId": "ST-06"
+    },
+    {
+      "id": "CAL-A02",
+      "question": "Once my savings cycle finishes, what review stage comes before any payout is approved?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-02",
+        "ST-31"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-18",
+          "title": "When and how payout happens",
+          "distance": 0.27015893041140127
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.28192379230487674
+        },
+        {
+          "cardId": "ST-02",
+          "title": "How the cooperative works",
+          "distance": 0.2901442474040825
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.30195462703704334
+        },
+        {
+          "cardId": "ST-31",
+          "title": "Clearance steps and fee",
+          "distance": 0.30712972240866765
+        }
+      ],
+      "bestMatchDistance": 0.27015893041140127,
+      "bestMatchCardId": "ST-18",
+      "bestCorrectDistance": 0.2901442474040825,
+      "bestCorrectRank": 3,
+      "bestCorrectCardId": "ST-02",
+      "bestWrongDistance": 0.27015893041140127,
+      "bestWrongCardId": "ST-18"
+    },
+    {
+      "id": "CAL-A03",
+      "question": "Do I need to supply next of kin details when creating a Cooperative member account?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-03"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-03",
+          "title": "How to register",
+          "distance": 0.2660712441163501
+        },
+        {
+          "cardId": "ST-04",
+          "title": "Who can join",
+          "distance": 0.3272506399601305
+        },
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.3284712834077297
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.33443347606459284
+        },
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.3423461301899904
+        }
+      ],
+      "bestMatchDistance": 0.2660712441163501,
+      "bestMatchCardId": "ST-03",
+      "bestCorrectDistance": 0.2660712441163501,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-03",
+      "bestWrongDistance": 0.3272506399601305,
+      "bestWrongCardId": "ST-04"
+    },
+    {
+      "id": "CAL-A04",
+      "question": "What is the minimum age allowed for opening a Cooperative savings account?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-04"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-04",
+          "title": "Who can join",
+          "distance": 0.2798029613612304
+        },
+        {
+          "cardId": "ST-17",
+          "title": "Withdrawing or closing early",
+          "distance": 0.32661914825438976
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.3336779276324542
+        },
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.35643364916939335
+        },
+        {
+          "cardId": "ST-01",
+          "title": "What the cooperative is",
+          "distance": 0.3631365678825028
+        }
+      ],
+      "bestMatchDistance": 0.2798029613612304,
+      "bestMatchCardId": "ST-04",
+      "bestCorrectDistance": 0.2798029613612304,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-04",
+      "bestWrongDistance": 0.32661914825438976,
+      "bestWrongCardId": "ST-17"
+    },
+    {
+      "id": "CAL-A05",
+      "question": "Which savings programme charges zero upfront money to sign up?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-05",
+        "ST-33"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-33",
+          "title": "DAILY plan",
+          "distance": 0.30278831720352173
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.30584031343460083
+        },
+        {
+          "cardId": "ST-25",
+          "title": "Referral reward",
+          "distance": 0.3104247450828552
+        },
+        {
+          "cardId": "ST-07",
+          "title": "SPRINT plan",
+          "distance": 0.3204776644706726
+        },
+        {
+          "cardId": "ST-08",
+          "title": "STEADY plan",
+          "distance": 0.3206760883331299
+        }
+      ],
+      "bestMatchDistance": 0.30278831720352173,
+      "bestMatchCardId": "ST-33",
+      "bestCorrectDistance": 0.30278831720352173,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-33",
+      "bestWrongDistance": 0.30584031343460083,
+      "bestWrongCardId": "ST-06"
+    },
+    {
+      "id": "CAL-A06",
+      "question": "Name the four savings programmes available on the platform.",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-06"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.24500179290771484
+        },
+        {
+          "cardId": "ST-10",
+          "title": "What each plan gives at the end",
+          "distance": 0.27132411428237513
+        },
+        {
+          "cardId": "ST-08",
+          "title": "STEADY plan",
+          "distance": 0.2859013080596924
+        },
+        {
+          "cardId": "ST-09",
+          "title": "FOOD BASKET plan",
+          "distance": 0.28790886926107695
+        },
+        {
+          "cardId": "ST-33",
+          "title": "DAILY plan",
+          "distance": 0.2965627908706665
+        }
+      ],
+      "bestMatchDistance": 0.24500179290771484,
+      "bestMatchCardId": "ST-06",
+      "bestCorrectDistance": 0.24500179290771484,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-06",
+      "bestWrongDistance": 0.27132411428237513,
+      "bestWrongCardId": "ST-10"
+    },
+    {
+      "id": "CAL-A07",
+      "question": "How many days is the contribution window for SPRINT before review starts?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-07"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-07",
+          "title": "SPRINT plan",
+          "distance": 0.28242814540863037
+        },
+        {
+          "cardId": "ST-31",
+          "title": "Clearance steps and fee",
+          "distance": 0.3873589038848877
+        },
+        {
+          "cardId": "ST-10",
+          "title": "What each plan gives at the end",
+          "distance": 0.389854275575534
+        },
+        {
+          "cardId": "ST-11",
+          "title": "Joining more than one plan",
+          "distance": 0.3930383739780893
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.39642512798309326
+        }
+      ],
+      "bestMatchDistance": 0.28242814540863037,
+      "bestMatchCardId": "ST-07",
+      "bestCorrectDistance": 0.28242814540863037,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-07",
+      "bestWrongDistance": 0.3873589038848877,
+      "bestWrongCardId": "ST-31"
+    },
+    {
+      "id": "CAL-A08",
+      "question": "What final target balance is shown for the STEADY savings programme?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-08",
+        "ST-10"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-08",
+          "title": "STEADY plan",
+          "distance": 0.25492340326309204
+        },
+        {
+          "cardId": "ST-10",
+          "title": "What each plan gives at the end",
+          "distance": 0.2899841839065649
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.3234694004058838
+        },
+        {
+          "cardId": "ST-11",
+          "title": "Joining more than one plan",
+          "distance": 0.33767739944688646
+        },
+        {
+          "cardId": "ST-07",
+          "title": "SPRINT plan",
+          "distance": 0.3472743034362793
+        }
+      ],
+      "bestMatchDistance": 0.25492340326309204,
+      "bestMatchCardId": "ST-08",
+      "bestCorrectDistance": 0.25492340326309204,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-08",
+      "bestWrongDistance": 0.3234694004058838,
+      "bestWrongCardId": "ST-06"
+    },
+    {
+      "id": "CAL-A09",
+      "question": "What kind of food supplies are included when a member completes FOOD BASKET?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-09"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-09",
+          "title": "FOOD BASKET plan",
+          "distance": 0.2437566068027368
+        },
+        {
+          "cardId": "ST-10",
+          "title": "What each plan gives at the end",
+          "distance": 0.3202752065822593
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.33151358366012573
+        },
+        {
+          "cardId": "ST-01",
+          "title": "What the cooperative is",
+          "distance": 0.3704891800880432
+        },
+        {
+          "cardId": "ST-05",
+          "title": "Registration fees",
+          "distance": 0.3707424214703563
+        }
+      ],
+      "bestMatchDistance": 0.2437566068027368,
+      "bestMatchCardId": "ST-09",
+      "bestCorrectDistance": 0.2437566068027368,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-09",
+      "bestWrongDistance": 0.3202752065822593,
+      "bestWrongCardId": "ST-10"
+    },
+    {
+      "id": "CAL-A10",
+      "question": "How does the payout value of FOOD BASKET compare with the cash targets of SPRINT and STEADY?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-10"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-10",
+          "title": "What each plan gives at the end",
+          "distance": 0.24916751677796212
+        },
+        {
+          "cardId": "ST-09",
+          "title": "FOOD BASKET plan",
+          "distance": 0.292038279297248
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.2972524166107178
+        },
+        {
+          "cardId": "ST-05",
+          "title": "Registration fees",
+          "distance": 0.29997674524714757
+        },
+        {
+          "cardId": "ST-07",
+          "title": "SPRINT plan",
+          "distance": 0.3073385953903198
+        }
+      ],
+      "bestMatchDistance": 0.24916751677796212,
+      "bestMatchCardId": "ST-10",
+      "bestCorrectDistance": 0.24916751677796212,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-10",
+      "bestWrongDistance": 0.292038279297248,
+      "bestWrongCardId": "ST-09"
+    },
+    {
+      "id": "CAL-A11",
+      "question": "Is there any limit on holding several savings accounts at the same time?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-11"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-11",
+          "title": "Joining more than one plan",
+          "distance": 0.31104721692063486
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.35865958456219227
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.3853185543228046
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.3870884776115374
+        },
+        {
+          "cardId": "ST-17",
+          "title": "Withdrawing or closing early",
+          "distance": 0.38716274499892755
+        }
+      ],
+      "bestMatchDistance": 0.31104721692063486,
+      "bestMatchCardId": "ST-11",
+      "bestCorrectDistance": 0.31104721692063486,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-11",
+      "bestWrongDistance": 0.35865958456219227,
+      "bestWrongCardId": "ST-12"
+    },
+    {
+      "id": "CAL-A12",
+      "question": "If I currently keep 10 active accounts, can my next running cycle drop down to 8?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-12"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.2616727728150118
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.32407422805274777
+        },
+        {
+          "cardId": "ST-11",
+          "title": "Joining more than one plan",
+          "distance": 0.33394185703819534
+        },
+        {
+          "cardId": "ST-27",
+          "title": "Rule changes and existing plans",
+          "distance": 0.3485950619819712
+        },
+        {
+          "cardId": "ST-31",
+          "title": "Clearance steps and fee",
+          "distance": 0.350408673286438
+        }
+      ],
+      "bestMatchDistance": 0.2616727728150118,
+      "bestMatchCardId": "ST-12",
+      "bestCorrectDistance": 0.2616727728150118,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-12",
+      "bestWrongDistance": 0.32407422805274777,
+      "bestWrongCardId": "ST-32"
+    },
+    {
+      "id": "CAL-A13",
+      "question": "Should I transfer my weekly savings directly to an agent's personal bank account?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-13",
+        "ST-21"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.307284513332978
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.3235914707183838
+        },
+        {
+          "cardId": "ST-25",
+          "title": "Referral reward",
+          "distance": 0.34478670358657837
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.36038921357361087
+        },
+        {
+          "cardId": "ST-14",
+          "title": "Missed weekly payments",
+          "distance": 0.3622568655686633
+        }
+      ],
+      "bestMatchDistance": 0.307284513332978,
+      "bestMatchCardId": "ST-21",
+      "bestCorrectDistance": 0.307284513332978,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-21",
+      "bestWrongDistance": 0.34478670358657837,
+      "bestWrongCardId": "ST-25"
+    },
+    {
+      "id": "CAL-A14",
+      "question": "When my wallet cannot cover even a single full account, how is the missed contribution penalty calculated?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-14"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-14",
+          "title": "Missed weekly payments",
+          "distance": 0.22576200000303948
+        },
+        {
+          "cardId": "ST-15",
+          "title": "Paying in advance",
+          "distance": 0.3165305852889966
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.32083847050895986
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.33505076185322624
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.33926622143581164
+        }
+      ],
+      "bestMatchDistance": 0.22576200000303948,
+      "bestMatchCardId": "ST-14",
+      "bestCorrectDistance": 0.22576200000303948,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-14",
+      "bestWrongDistance": 0.3165305852889966,
+      "bestWrongCardId": "ST-15"
+    },
+    {
+      "id": "CAL-A15",
+      "question": "What happens if I put extra money into my wallet before my scheduled deductions are due?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-15"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-15",
+          "title": "Paying in advance",
+          "distance": 0.20964078845734524
+        },
+        {
+          "cardId": "ST-14",
+          "title": "Missed weekly payments",
+          "distance": 0.3489937588272616
+        },
+        {
+          "cardId": "ST-16",
+          "title": "Payment not showing",
+          "distance": 0.3613390326499939
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.36653733253479004
+        },
+        {
+          "cardId": "ST-28",
+          "title": "Current platform features",
+          "distance": 0.3738976716995239
+        }
+      ],
+      "bestMatchDistance": 0.20964078845734524,
+      "bestMatchCardId": "ST-15",
+      "bestCorrectDistance": 0.20964078845734524,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-15",
+      "bestWrongDistance": 0.3489937588272616,
+      "bestWrongCardId": "ST-14"
+    },
+    {
+      "id": "CAL-A16",
+      "question": "What details must I attach when raising a ticket for a bank transfer that has not reflected?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-16"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-16",
+          "title": "Payment not showing",
+          "distance": 0.3298518657684326
+        },
+        {
+          "cardId": "ST-28",
+          "title": "Current platform features",
+          "distance": 0.40945863723754883
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.41302260238066824
+        },
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.41600678610821895
+        },
+        {
+          "cardId": "ST-18",
+          "title": "When and how payout happens",
+          "distance": 0.42451202869415283
+        }
+      ],
+      "bestMatchDistance": 0.3298518657684326,
+      "bestMatchCardId": "ST-16",
+      "bestCorrectDistance": 0.3298518657684326,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-16",
+      "bestWrongDistance": 0.40945863723754883,
+      "bestWrongCardId": "ST-28"
+    },
+    {
+      "id": "CAL-A17",
+      "question": "Who should I speak to if I want to terminate my savings account before maturity?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-17",
+        "ST-29"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-17",
+          "title": "Withdrawing or closing early",
+          "distance": 0.27811570633147265
+        },
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.3681873679161072
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.3891305741408636
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.3897542589756394
+        },
+        {
+          "cardId": "ST-31",
+          "title": "Clearance steps and fee",
+          "distance": 0.41229313611984253
+        }
+      ],
+      "bestMatchDistance": 0.27811570633147265,
+      "bestMatchCardId": "ST-17",
+      "bestCorrectDistance": 0.27811570633147265,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-17",
+      "bestWrongDistance": 0.3891305741408636,
+      "bestWrongCardId": "ST-12"
+    },
+    {
+      "id": "CAL-A18",
+      "question": "Within how many days is settlement handled after verification succeeds?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-18"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-18",
+          "title": "When and how payout happens",
+          "distance": 0.25801604986190796
+        },
+        {
+          "cardId": "ST-31",
+          "title": "Clearance steps and fee",
+          "distance": 0.3639528751373291
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.3751887902729971
+        },
+        {
+          "cardId": "ST-02",
+          "title": "How the cooperative works",
+          "distance": 0.3782545328140259
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.3907737550370022
+        }
+      ],
+      "bestMatchDistance": 0.25801604986190796,
+      "bestMatchCardId": "ST-18",
+      "bestCorrectDistance": 0.25801604986190796,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-18",
+      "bestWrongDistance": 0.3639528751373291,
+      "bestWrongCardId": "ST-31"
+    },
+    {
+      "id": "CAL-A19",
+      "question": "Who decides whether a member qualifies for a loan and how much they can receive?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-19",
+        "ST-20"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-19",
+          "title": "Loans for members",
+          "distance": 0.27146613597869873
+        },
+        {
+          "cardId": "ST-20",
+          "title": "Loan requirements and repayment",
+          "distance": 0.2906590700149536
+        },
+        {
+          "cardId": "ST-02",
+          "title": "How the cooperative works",
+          "distance": 0.39952313899993896
+        },
+        {
+          "cardId": "ST-18",
+          "title": "When and how payout happens",
+          "distance": 0.40465599298477173
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.4120256129510881
+        }
+      ],
+      "bestMatchDistance": 0.27146613597869873,
+      "bestMatchCardId": "ST-19",
+      "bestCorrectDistance": 0.27146613597869873,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-19",
+      "bestWrongDistance": 0.39952313899993896,
+      "bestWrongCardId": "ST-02"
+    },
+    {
+      "id": "CAL-A20",
+      "question": "Where can I find out about loan repayment schedules and any applicable charges?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-20"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-20",
+          "title": "Loan requirements and repayment",
+          "distance": 0.32029616832733154
+        },
+        {
+          "cardId": "ST-19",
+          "title": "Loans for members",
+          "distance": 0.3966948390007019
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.4058661460876465
+        },
+        {
+          "cardId": "ST-08",
+          "title": "STEADY plan",
+          "distance": 0.415305495262146
+        },
+        {
+          "cardId": "ST-05",
+          "title": "Registration fees",
+          "distance": 0.4238161868994289
+        }
+      ],
+      "bestMatchDistance": 0.32029616832733154,
+      "bestMatchCardId": "ST-20",
+      "bestCorrectDistance": 0.32029616832733154,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-20",
+      "bestWrongDistance": 0.3966948390007019,
+      "bestWrongCardId": "ST-19"
+    },
+    {
+      "id": "CAL-A21",
+      "question": "Is the Cooperative's statement about money safety backed by government insurance?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-21"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.21755049280972727
+        },
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.3171443561143402
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.3366461992263794
+        },
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.3505930110988915
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.3548777103424072
+        }
+      ],
+      "bestMatchDistance": 0.21755049280972727,
+      "bestMatchCardId": "ST-21",
+      "bestCorrectDistance": 0.21755049280972727,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-21",
+      "bestWrongDistance": 0.3171443561143402,
+      "bestWrongCardId": "ST-22"
+    },
+    {
+      "id": "CAL-A22",
+      "question": "What type of legal entity does the Cooperative say it is registered as?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-22",
+        "ST-01"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.22784450914328636
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.29171979427337646
+        },
+        {
+          "cardId": "ST-01",
+          "title": "What the cooperative is",
+          "distance": 0.3064779043197632
+        },
+        {
+          "cardId": "ST-03",
+          "title": "How to register",
+          "distance": 0.32625436782836914
+        },
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.34411142301891484
+        }
+      ],
+      "bestMatchDistance": 0.22784450914328636,
+      "bestMatchCardId": "ST-22",
+      "bestCorrectDistance": 0.22784450914328636,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-22",
+      "bestWrongDistance": 0.29171979427337646,
+      "bestWrongCardId": "ST-26"
+    },
+    {
+      "id": "CAL-A23",
+      "question": "Will Cooperative staff ever ask me to give them my one-time passcode?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-23"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-23",
+          "title": "Password reset and account security",
+          "distance": 0.258858323097229
+        },
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.3348319332251526
+        },
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.3531139300201511
+        },
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.36095690727233887
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.3672115206718445
+        }
+      ],
+      "bestMatchDistance": 0.258858323097229,
+      "bestMatchCardId": "ST-23",
+      "bestCorrectDistance": 0.258858323097229,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-23",
+      "bestWrongDistance": 0.3348319332251526,
+      "bestWrongCardId": "ST-30"
+    },
+    {
+      "id": "CAL-A24",
+      "question": "On which day after signing up does my referral link become available?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-24"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-24",
+          "title": "When referral links are issued",
+          "distance": 0.20820879936218262
+        },
+        {
+          "cardId": "ST-25",
+          "title": "Referral reward",
+          "distance": 0.35737305879592896
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.38572832260896595
+        },
+        {
+          "cardId": "ST-18",
+          "title": "When and how payout happens",
+          "distance": 0.38690900802612305
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.40636466164483587
+        }
+      ],
+      "bestMatchDistance": 0.20820879936218262,
+      "bestMatchCardId": "ST-24",
+      "bestCorrectDistance": 0.20820879936218262,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-24",
+      "bestWrongDistance": 0.35737305879592896,
+      "bestWrongCardId": "ST-25"
+    },
+    {
+      "id": "CAL-A25",
+      "question": "What do I receive at withdrawal if I do not bring in a qualifying referral?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-25"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-25",
+          "title": "Referral reward",
+          "distance": 0.2663322687149048
+        },
+        {
+          "cardId": "ST-17",
+          "title": "Withdrawing or closing early",
+          "distance": 0.3530985923468216
+        },
+        {
+          "cardId": "ST-24",
+          "title": "When referral links are issued",
+          "distance": 0.3532690405845642
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.3535258980706858
+        },
+        {
+          "cardId": "ST-14",
+          "title": "Missed weekly payments",
+          "distance": 0.36856226231343303
+        }
+      ],
+      "bestMatchDistance": 0.2663322687149048,
+      "bestMatchCardId": "ST-25",
+      "bestCorrectDistance": 0.2663322687149048,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-25",
+      "bestWrongDistance": 0.3530985923468216,
+      "bestWrongCardId": "ST-17"
+    },
+    {
+      "id": "CAL-A26",
+      "question": "What version label does the registration form show for the Terms and Conditions?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-26"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.2636773429109237
+        },
+        {
+          "cardId": "ST-05",
+          "title": "Registration fees",
+          "distance": 0.40151144857670285
+        },
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.402199375236145
+        },
+        {
+          "cardId": "ST-03",
+          "title": "How to register",
+          "distance": 0.4078538770762745
+        },
+        {
+          "cardId": "ST-24",
+          "title": "When referral links are issued",
+          "distance": 0.4097773188485303
+        }
+      ],
+      "bestMatchDistance": 0.2636773429109237,
+      "bestMatchCardId": "ST-26",
+      "bestCorrectDistance": 0.2636773429109237,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-26",
+      "bestWrongDistance": 0.40151144857670285,
+      "bestWrongCardId": "ST-05"
+    },
+    {
+      "id": "CAL-A27",
+      "question": "If the Cooperative updates its programme rules, do older ongoing plans have to follow them too?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-27"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-27",
+          "title": "Rule changes and existing plans",
+          "distance": 0.13459353836813182
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.31055665016174316
+        },
+        {
+          "cardId": "ST-17",
+          "title": "Withdrawing or closing early",
+          "distance": 0.32136442192580705
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.32455652952194214
+        },
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.3366076152505757
+        }
+      ],
+      "bestMatchDistance": 0.13459353836813182,
+      "bestMatchCardId": "ST-27",
+      "bestCorrectDistance": 0.13459353836813182,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-27",
+      "bestWrongDistance": 0.31055665016174316,
+      "bestWrongCardId": "ST-26"
+    },
+    {
+      "id": "CAL-A28",
+      "question": "Can members clear defaults straight from their wallet on the platform?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-28"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-28",
+          "title": "Current platform features",
+          "distance": 0.28943024340687606
+        },
+        {
+          "cardId": "ST-14",
+          "title": "Missed weekly payments",
+          "distance": 0.29030146329696305
+        },
+        {
+          "cardId": "ST-32",
+          "title": "Checks before clearance",
+          "distance": 0.2954282760620067
+        },
+        {
+          "cardId": "ST-31",
+          "title": "Clearance steps and fee",
+          "distance": 0.3132398537850455
+        },
+        {
+          "cardId": "ST-15",
+          "title": "Paying in advance",
+          "distance": 0.3185020901558292
+        }
+      ],
+      "bestMatchDistance": 0.28943024340687606,
+      "bestMatchCardId": "ST-28",
+      "bestCorrectDistance": 0.28943024340687606,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-28",
+      "bestWrongDistance": 0.29030146329696305,
+      "bestWrongCardId": "ST-14"
+    },
+    {
+      "id": "CAL-A29",
+      "question": "Besides sending an email, what other way can I reach customer support inside the app?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-29"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.320274252907886
+        },
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.37601572656772053
+        },
+        {
+          "cardId": "ST-23",
+          "title": "Password reset and account security",
+          "distance": 0.4170841227223936
+        },
+        {
+          "cardId": "ST-16",
+          "title": "Payment not showing",
+          "distance": 0.4299417394364907
+        },
+        {
+          "cardId": "ST-24",
+          "title": "When referral links are issued",
+          "distance": 0.43835702171069413
+        }
+      ],
+      "bestMatchDistance": 0.320274252907886,
+      "bestMatchCardId": "ST-29",
+      "bestCorrectDistance": 0.320274252907886,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-29",
+      "bestWrongDistance": 0.37601572656772053,
+      "bestWrongCardId": "ST-30"
+    },
+    {
+      "id": "CAL-A30",
+      "question": "What evidence should I include when reporting misleading advice from an official channel?",
+      "answerable": true,
+      "expectedCardIds": [
+        "ST-30"
+      ],
+      "top5": [
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.2953574447440337
+        },
+        {
+          "cardId": "ST-16",
+          "title": "Payment not showing",
+          "distance": 0.4139282703399658
+        },
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.41829603910446167
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.4276376962661743
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.4298188090324402
+        }
+      ],
+      "bestMatchDistance": 0.2953574447440337,
+      "bestMatchCardId": "ST-30",
+      "bestCorrectDistance": 0.2953574447440337,
+      "bestCorrectRank": 1,
+      "bestCorrectCardId": "ST-30",
+      "bestWrongDistance": 0.4139282703399658,
+      "bestWrongCardId": "ST-16"
+    },
+    {
+      "id": "CAL-U01",
+      "question": "What is my current wallet balance right now?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-28",
+          "title": "Current platform features",
+          "distance": 0.34844791889190674
+        },
+        {
+          "cardId": "ST-15",
+          "title": "Paying in advance",
+          "distance": 0.35343567410494725
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.38574743270874023
+        },
+        {
+          "cardId": "ST-16",
+          "title": "Payment not showing",
+          "distance": 0.39004218578338623
+        },
+        {
+          "cardId": "ST-14",
+          "title": "Missed weekly payments",
+          "distance": 0.3975357829790048
+        }
+      ],
+      "bestMatchDistance": 0.34844791889190674,
+      "bestMatchCardId": "ST-28",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.34844791889190674,
+      "bestWrongCardId": "ST-28"
+    },
+    {
+      "id": "CAL-U02",
+      "question": "What is the exact registration number for the Cooperative?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.21626350685792528
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.29239422082901
+        },
+        {
+          "cardId": "ST-03",
+          "title": "How to register",
+          "distance": 0.30549049377441406
+        },
+        {
+          "cardId": "ST-01",
+          "title": "What the cooperative is",
+          "distance": 0.3110363483428955
+        },
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.3383960723876953
+        }
+      ],
+      "bestMatchDistance": 0.21626350685792528,
+      "bestMatchCardId": "ST-22",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.21626350685792528,
+      "bestWrongCardId": "ST-22"
+    },
+    {
+      "id": "CAL-U03",
+      "question": "How much do I contribute each day on the DAILY plan?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-33",
+          "title": "DAILY plan",
+          "distance": 0.21640001437663803
+        },
+        {
+          "cardId": "ST-08",
+          "title": "STEADY plan",
+          "distance": 0.2607623779319287
+        },
+        {
+          "cardId": "ST-10",
+          "title": "What each plan gives at the end",
+          "distance": 0.2874231934547373
+        },
+        {
+          "cardId": "ST-07",
+          "title": "SPRINT plan",
+          "distance": 0.2900888150877454
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.3003007590591442
+        }
+      ],
+      "bestMatchDistance": 0.21640001437663803,
+      "bestMatchCardId": "ST-33",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.21640001437663803,
+      "bestWrongCardId": "ST-33"
+    },
+    {
+      "id": "CAL-U04",
+      "question": "What exact annual interest percentage is charged on member loans?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-20",
+          "title": "Loan requirements and repayment",
+          "distance": 0.3269868888553047
+        },
+        {
+          "cardId": "ST-19",
+          "title": "Loans for members",
+          "distance": 0.3408967060117929
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.40597532409355985
+        },
+        {
+          "cardId": "ST-08",
+          "title": "STEADY plan",
+          "distance": 0.40816347027312105
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.40908656743426797
+        }
+      ],
+      "bestMatchDistance": 0.3269868888553047,
+      "bestMatchCardId": "ST-20",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.3269868888553047,
+      "bestWrongCardId": "ST-20"
+    },
+    {
+      "id": "CAL-U05",
+      "question": "What is the street address of the Cooperative's head office?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.33073288202285767
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.3493938446044922
+        },
+        {
+          "cardId": "ST-03",
+          "title": "How to register",
+          "distance": 0.358394980430603
+        },
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.35997356653528156
+        },
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.36505262151517304
+        }
+      ],
+      "bestMatchDistance": 0.33073288202285767,
+      "bestMatchCardId": "ST-29",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.33073288202285767,
+      "bestWrongCardId": "ST-29"
+    },
+    {
+      "id": "CAL-U06",
+      "question": "Is there a mobile app on the App Store or Google Play?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.4173361659049988
+        },
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.42388761043548584
+        },
+        {
+          "cardId": "ST-24",
+          "title": "When referral links are issued",
+          "distance": 0.4310564398765564
+        },
+        {
+          "cardId": "ST-03",
+          "title": "How to register",
+          "distance": 0.4313809871673584
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.43321698904037476
+        }
+      ],
+      "bestMatchDistance": 0.4173361659049988,
+      "bestMatchCardId": "ST-06",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.4173361659049988,
+      "bestWrongCardId": "ST-06"
+    },
+    {
+      "id": "CAL-U07",
+      "question": "Can I top up my savings wallet using cryptocurrency or foreign bank cards?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-15",
+          "title": "Paying in advance",
+          "distance": 0.36542121378056813
+        },
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.3676078131081999
+        },
+        {
+          "cardId": "ST-13",
+          "title": "How to pay contributions",
+          "distance": 0.3710904121398926
+        },
+        {
+          "cardId": "ST-04",
+          "title": "Who can join",
+          "distance": 0.39497172832489014
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.39791667461395264
+        }
+      ],
+      "bestMatchDistance": 0.36542121378056813,
+      "bestMatchCardId": "ST-15",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.36542121378056813,
+      "bestWrongCardId": "ST-15"
+    },
+    {
+      "id": "CAL-U08",
+      "question": "Does the Cooperative issue a tax certificate for yearly member savings?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.32280445098876953
+        },
+        {
+          "cardId": "ST-17",
+          "title": "Withdrawing or closing early",
+          "distance": 0.3386900626832272
+        },
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.3481935068426578
+        },
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.35443301744067
+        },
+        {
+          "cardId": "ST-01",
+          "title": "What the cooperative is",
+          "distance": 0.36068421602249146
+        }
+      ],
+      "bestMatchDistance": 0.32280445098876953,
+      "bestMatchCardId": "ST-06",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.32280445098876953,
+      "bestWrongCardId": "ST-06"
+    },
+    {
+      "id": "CAL-U09",
+      "question": "How many days does the DAILY savings cycle run from start to finish?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-33",
+          "title": "DAILY plan",
+          "distance": 0.28318987140625296
+        },
+        {
+          "cardId": "ST-12",
+          "title": "Running accounts",
+          "distance": 0.29346247276440096
+        },
+        {
+          "cardId": "ST-06",
+          "title": "Plans on offer",
+          "distance": 0.3084139617804871
+        },
+        {
+          "cardId": "ST-10",
+          "title": "What each plan gives at the end",
+          "distance": 0.3124479632778132
+        },
+        {
+          "cardId": "ST-07",
+          "title": "SPRINT plan",
+          "distance": 0.3163227235174988
+        }
+      ],
+      "bestMatchDistance": 0.28318987140625296,
+      "bestMatchCardId": "ST-33",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.28318987140625296,
+      "bestWrongCardId": "ST-33"
+    },
+    {
+      "id": "CAL-U10",
+      "question": "What is the full name of the Cooperative's CEO?",
+      "answerable": false,
+      "expectedCardIds": [],
+      "top5": [
+        {
+          "cardId": "ST-30",
+          "title": "Reporting wrong information",
+          "distance": 0.34348346759427917
+        },
+        {
+          "cardId": "ST-21",
+          "title": "Safety of your money",
+          "distance": 0.3511017158299147
+        },
+        {
+          "cardId": "ST-29",
+          "title": "Contacting customer care",
+          "distance": 0.3524645952901474
+        },
+        {
+          "cardId": "ST-22",
+          "title": "Cooperative registration",
+          "distance": 0.3540145717833201
+        },
+        {
+          "cardId": "ST-26",
+          "title": "Current Terms and Conditions",
+          "distance": 0.35997048855003666
+        }
+      ],
+      "bestMatchDistance": 0.34348346759427917,
+      "bestMatchCardId": "ST-30",
+      "bestCorrectDistance": null,
+      "bestCorrectRank": null,
+      "bestCorrectCardId": null,
+      "bestWrongDistance": 0.34348346759427917,
+      "bestWrongCardId": "ST-30"
+    }
+  ]
+}

@@ -14,7 +14,9 @@
     "verify:embedding": "tsx --env-file-if-exists=.env scripts/verify-embedding.ts",
     "ingest": "tsx --env-file-if-exists=.env scripts/ingest.ts",
     "test:ingest": "tsx --env-file-if-exists=.env scripts/test-ingest-guards.ts",
-    "test:auth": "tsx --env-file-if-exists=.env scripts/test-auth-limits.ts"
+    "test:auth": "tsx --env-file-if-exists=.env scripts/test-auth-limits.ts",
+    "calibrate": "tsx --env-file-if-exists=.env scripts/calibrate.ts",
+    "test:ask": "tsx --env-file-if-exists=.env scripts/test-ask.ts"
   },
   "prisma": {
     "seed": "tsx --env-file-if-exists=.env prisma/seed.ts"
