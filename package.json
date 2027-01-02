@@ -17,7 +17,8 @@
     "test:auth": "tsx --env-file-if-exists=.env scripts/test-auth-limits.ts",
     "calibrate": "tsx --env-file-if-exists=.env scripts/calibrate.ts",
     "test:ask": "tsx --env-file-if-exists=.env scripts/test-ask.ts",
-    "test:quarantine": "tsx --env-file-if-exists=.env scripts/test-quarantine.ts"
+    "test:quarantine": "tsx --env-file-if-exists=.env scripts/test-quarantine.ts",
+    "test:notices": "tsx --env-file-if-exists=.env scripts/test-notices-confirm.ts"
   },
   "prisma": {
     "seed": "tsx --env-file-if-exists=.env prisma/seed.ts"

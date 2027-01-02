@@ -40,6 +40,45 @@ export async function sendMail(payload: MailPayload): Promise<void> {
   });
 }
 
+export interface ReviewNoticeEmailParams {
+  to: string;
+  ownerName: string;
+  cardId: string;
+  cardTitle: string;
+  lastConfirmedAt: string;
+  nextReviewOn: string;
+  quarantineStartsOn: string;
+  state: "DUE" | "QUARANTINED";
+}
+
+export async function sendReviewNoticeEmail(
+  params: ReviewNoticeEmailParams,
+): Promise<void> {
+  const statusLine =
+    params.state === "QUARANTINED"
+      ? "Effect: This card is already QUARANTINED. StillTrue has stopped answering from it and returns the stale message until an ADMIN confirms it."
+      : `Effect: Starting on ${params.quarantineStartsOn}, StillTrue will stop answering from this card and return the stale message until an ADMIN confirms it.`;
+
+  await sendMail({
+    to: params.to,
+    subject: `[StillTrue] Review ${params.state === "QUARANTINED" ? "overdue (quarantined)" : "due"}: ${params.cardId} — ${params.cardTitle}`,
+    text: [
+      `Hello ${params.ownerName},`,
+      "",
+      "A StillTrue knowledge card requires review:",
+      `Owner: ${params.ownerName}`,
+      `Card: ${params.cardId} — ${params.cardTitle}`,
+      `Last review / confirmation: ${params.lastConfirmedAt}`,
+      `Review due date: ${params.nextReviewOn}`,
+      `Quarantine date: ${params.quarantineStartsOn}`,
+      "",
+      statusLine,
+      "",
+      "Please review the card text and confirm it (or send updates to the developer) in StillTrue.",
+    ].join("\n"),
+  });
+}
+
 export async function sendPasswordResetCodeEmail(
   to: string,
   code: string,

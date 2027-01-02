@@ -28,6 +28,7 @@ import {
   acquireJobLock,
   releaseJobLock,
 } from "./lock";
+import { type SendReviewNoticeFn, sendDueReviewNotices } from "./notices";
 
 export const EXPECTED_APPROVED_CARDS = 33;
 export const MAX_AUTO_REMOVALS = 3;
@@ -43,6 +44,9 @@ export interface RunIngestionOptions {
   todayIso?: string;
   dbClient?: PrismaClient;
   embedFn?: EmbedFn;
+  sendNotices?: boolean;
+  sendNoticeEmail?: SendReviewNoticeFn;
+  ownerEmail?: string;
   beforeCommitHook?: (tx: Prisma.TransactionClient, cardId: string) => Promise<void>;
 }
 
@@ -66,6 +70,8 @@ export interface IngestSummary {
   tokens: number;
   tokensEstimated: boolean;
   estimatedCostUsd: string;
+  noticesSent: number;
+  noticesFailed: number;
   logsDeleted: number;
   durationMs: number;
   error: string | null;
@@ -220,6 +226,8 @@ export async function runIngestion(
       tokens: 0,
       tokensEstimated: false,
       estimatedCostUsd: computeEstimatedCostUsd(0),
+      noticesSent: 0,
+      noticesFailed: 0,
       logsDeleted: 0,
       durationMs,
       error: msg,
@@ -257,7 +265,7 @@ export async function runIngestion(
         error: errorText,
       });
       console.log(
-        `[INGEST FINISH] runId=${run.id} status=FAILED cardsChecked=0 cardsChanged=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$${estimatedCostUsd} logsDeleted=0 durationMs=${durationMs} error="${errorText}"`,
+        `[INGEST FINISH] runId=${run.id} status=FAILED cardsChecked=0 cardsChanged=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$${estimatedCostUsd} noticesSent=0 noticesFailed=0 logsDeleted=0 durationMs=${durationMs} error="${errorText}"`,
       );
       return {
         runId: run.id,
@@ -279,6 +287,8 @@ export async function runIngestion(
         tokens: 0,
         tokensEstimated: false,
         estimatedCostUsd,
+        noticesSent: 0,
+        noticesFailed: 0,
         logsDeleted: 0,
         durationMs,
         error: errorText,
@@ -337,9 +347,9 @@ export async function runIngestion(
       estimatedCostUsd,
       error: errorText,
     });
-    console.log(
-      `[INGEST FINISH] runId=${run.id} status=FAILED cardsChecked=${validation.cardsChecked} cardsChanged=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$${estimatedCostUsd} logsDeleted=0 durationMs=${durationMs} error="${errorText}"`,
-    );
+      console.log(
+        `[INGEST FINISH] runId=${run.id} status=FAILED cardsChecked=${validation.cardsChecked} cardsChanged=0 chunksDeleted=0 chunksWritten=0 calls=0 tokens=0 costUsd=$${estimatedCostUsd} noticesSent=0 noticesFailed=0 logsDeleted=0 durationMs=${durationMs} error="${errorText}"`,
+      );
     return {
       runId: run.id,
       locked: false,
@@ -360,6 +370,8 @@ export async function runIngestion(
       tokens: 0,
       tokensEstimated: false,
       estimatedCostUsd,
+      noticesSent: 0,
+      noticesFailed: 0,
       logsDeleted: 0,
       durationMs,
       error: errorText,
@@ -566,6 +578,27 @@ export async function runIngestion(
     }
   }
 
+  // FR-14: send one review notice per card per review date (retries failed sends next run).
+  // Failed notices leave sentAt = null so dashboard shows unsent notices (PRD Risk R10).
+  const shouldSendNotices = options.sendNotices ?? !options.embedFn;
+  let noticesSent = 0;
+  let noticesFailed = 0;
+  if (shouldSendNotices) {
+    const noticeSummary = await sendDueReviewNotices({
+      client,
+      todayIso,
+      ownerEmail: options.ownerEmail,
+      sendEmail: options.sendNoticeEmail,
+    });
+    noticesSent = noticeSummary.sent;
+    noticesFailed = noticeSummary.failed;
+    if (noticeSummary.errors.length > 0) {
+      console.warn(
+        `[INGEST NOTICES] sent=${noticeSummary.sent} failed=${noticeSummary.failed} errors="${noticeSummary.errors.join(" | ")}"`,
+      );
+    }
+  }
+
   // FR-18: daily job deletes QuestionLog rows older than 30 days.
   let logsDeleted = 0;
   try {
@@ -593,7 +626,7 @@ export async function runIngestion(
   });
 
   console.log(
-    `[INGEST FINISH] runId=${run.id} status=${status} cardsChecked=${validation.cardsChecked} cardsChanged=${cardsChanged} cardsUnchanged=${cardsUnchanged} cardsRemoved=${cardsRemoved} chunksDeleted=${chunksDeleted} chunksWritten=${chunksWritten} calls=${embeddingCalls} tokens=${tokens}${tokensEstimated ? "(estimated)" : ""} costUsd=$${estimatedCostUsd} logsDeleted=${logsDeleted} durationMs=${durationMs}${errorText ? ` error="${errorText}"` : ""}`,
+    `[INGEST FINISH] runId=${run.id} status=${status} cardsChecked=${validation.cardsChecked} cardsChanged=${cardsChanged} cardsUnchanged=${cardsUnchanged} cardsRemoved=${cardsRemoved} chunksDeleted=${chunksDeleted} chunksWritten=${chunksWritten} calls=${embeddingCalls} tokens=${tokens}${tokensEstimated ? "(estimated)" : ""} costUsd=$${estimatedCostUsd} noticesSent=${noticesSent} noticesFailed=${noticesFailed} logsDeleted=${logsDeleted} durationMs=${durationMs}${errorText ? ` error="${errorText}"` : ""}`,
   );
 
   return {
@@ -616,6 +649,8 @@ export async function runIngestion(
     tokens,
     tokensEstimated,
     estimatedCostUsd,
+    noticesSent,
+    noticesFailed,
     logsDeleted,
     durationMs,
     error: errorText,

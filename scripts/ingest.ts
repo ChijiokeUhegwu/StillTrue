@@ -38,6 +38,7 @@ async function main() {
     `Tokens: ${summary.tokens}${summary.tokensEstimated ? " (estimated: chars/4 per PRD A6)" : ""}`,
   );
   console.log(`Estimated list price cost (USD): $${summary.estimatedCostUsd}`);
+  console.log(`Review notices sent: ${summary.noticesSent} (failed: ${summary.noticesFailed})`);
   console.log(`Question logs deleted (>30d): ${summary.logsDeleted}`);
   console.log(`Duration: ${summary.durationMs}ms`);
 
