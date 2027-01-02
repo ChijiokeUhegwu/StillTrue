@@ -28,3 +28,20 @@ Implemented in `computeCardContentHash()` in `src/lib/ingest/service.ts`.
 
 ### When to revisit
 If future cards routinely split into many chunks (e.g. 5+ chunks per card) and embedding volume grows significantly, move to per-chunk hashing keyed by `(cardId, position)`.
+
+## 2. Why StillTrue Prefers No Answer to a Stale Answer (FR-13)
+
+**Decision:** Compute card review state (`CURRENT`, `DUE`, `QUARANTINED`) **at query time** using the `Africa/Lagos` calendar date rather than storing a cached status column. When the best matching chunk is `QUARANTINED` (`today > lastConfirmedAt + reviewIntervalDays + graceDays`), StillTrue immediately returns the fixed stale message instead of answering — even if a lower-ranked current chunk also matched. When the best match is fresh, any lower-ranked quarantined chunks are stripped before generation.
+
+### Business evidence (`docs/business-notes.md`)
+- **Wrong money answers carry direct responsibility:** The lead developer stated that if the business or its agent gives wrong information and a member acts on it, the business bears responsibility — and where money is involved, it may have to refund or compensate the person.
+- **Rules change frequently:** New features and rule updates happen often (for example, referral links originally appeared 30 days after registration and later changed to 25 days; Terms and Conditions changed over time; running accounts were introduced).
+- **Silent staleness is dangerous:** Even if an automated ingestion job runs every day, it cannot detect a product rule change that nobody reported. A review date plus grace period puts a hard ceiling on how long an unconfirmed answer can remain live.
+
+### Trade-offs
+- **Cost:** Valid information whose owner forgets to confirm on time becomes temporarily unavailable after its grace period, sending the user to official support instead.
+- **Benefit:** Eliminates confident, outdated money answers when confirmation lapses, and recovers **immediately** with zero re-embedding as soon as an `ADMIN` confirms the card (FR-15) because state is computed live from `lastConfirmedAt`.
+
+### Why `Africa/Lagos` date
+The Cooperative operates in Nigeria (`UTC+1`). Computing both the PostgreSQL query (`(now() AT TIME ZONE 'Africa/Lagos')::date`) and the shared helper (`getLagosTodayIso()`) in `Africa/Lagos` ensures cards transition consistently at local midnight instead of one hour late in UTC.
+
