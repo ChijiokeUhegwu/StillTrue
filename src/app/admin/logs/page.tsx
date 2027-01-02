@@ -1,4 +1,5 @@
 import { Role } from "@prisma/client";
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { SESSION_COOKIE_NAME, getSessionByToken } from "@/lib/auth/session";
@@ -42,6 +43,24 @@ export default async function AdminLogsPage() {
           >
             Question logs are restricted to ADMIN users.
           </p>
+          {!session ? (
+            <div style={{ marginTop: "16px" }}>
+              <Link
+                href="/login"
+                className="text-label-large"
+                style={{
+                  display: "inline-block",
+                  padding: "10px 18px",
+                  borderRadius: "10px",
+                  backgroundColor: "var(--color-primary)",
+                  color: "var(--color-on-primary)",
+                  textDecoration: "none",
+                }}
+              >
+                Go to Sign in
+              </Link>
+            </div>
+          ) : null}
         </section>
       </main>
     );

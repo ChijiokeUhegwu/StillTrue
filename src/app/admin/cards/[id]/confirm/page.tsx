@@ -1,4 +1,5 @@
 import { Role } from "@prisma/client";
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
@@ -47,6 +48,24 @@ export default async function ConfirmCardPage(props: {
           >
             Card confirmation is restricted to ADMIN users.
           </p>
+          {!session ? (
+            <div style={{ marginTop: "16px" }}>
+              <Link
+                href="/login"
+                className="text-label-large"
+                style={{
+                  display: "inline-block",
+                  padding: "10px 18px",
+                  borderRadius: "10px",
+                  backgroundColor: "var(--color-primary)",
+                  color: "var(--color-on-primary)",
+                  textDecoration: "none",
+                }}
+              >
+                Go to Sign in
+              </Link>
+            </div>
+          ) : null}
         </section>
       </main>
     );

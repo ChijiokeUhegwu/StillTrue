@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main
@@ -42,13 +44,29 @@ export default function HomePage() {
         <p
           className="text-body-large"
           style={{
-            margin: 0,
+            margin: "0 0 24px 0",
             color: "var(--color-on-surface-variant)",
           }}
         >
           Self-maintaining answer desk for the Cooperative. Answers come only
           from approved, current knowledge cards.
         </p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <Link
+            href="/login"
+            className="text-label-large"
+            style={{
+              display: "inline-block",
+              padding: "10px 20px",
+              borderRadius: "10px",
+              backgroundColor: "var(--color-primary)",
+              color: "var(--color-on-primary)",
+              textDecoration: "none",
+            }}
+          >
+            Sign in
+          </Link>
+        </div>
       </section>
     </main>
   );
